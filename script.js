@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    const animatedElements = document.querySelectorAll('.photo-card, .romantic-message, .age-section');
+    const animatedElements = document.querySelectorAll('.photo-card, .romantic-message, .age-section, .wish-section, .quiz-section');
     animatedElements.forEach(el => observer.observe(el));
 
 
@@ -228,5 +228,165 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         window.requestAnimationFrame(step);
     }
+
+    // --- Make a Wish Logic ---
+    const cakeContainer = document.getElementById('cake-container');
+    const candles = document.querySelectorAll('.candle');
+    const darkOverlay = document.getElementById('dark-overlay');
+    const lightRay = document.getElementById('light-ray');
+    const closeOverlayBtn = document.getElementById('close-overlay');
+    let blowCount = 0;
+    const requiredBlows = 4;
+
+    if (cakeContainer) {
+        cakeContainer.addEventListener('click', () => {
+            if (blowCount >= requiredBlows) return; // Prevent further clicks
+
+            blowCount++;
+
+            // Optional: Shake effect on each click/blow
+            cakeContainer.style.transform = `scale(0.95) rotate(${Math.random() * 2 - 1}deg)`;
+            setTimeout(() => {
+                cakeContainer.style.transform = 'scale(1) rotate(0deg)';
+            }, 100);
+
+            if (blowCount >= requiredBlows) {
+                // Extinguish candles
+                candles.forEach(candle => candle.classList.add('extinguished'));
+
+                // Start magical sequence
+                setTimeout(() => {
+                    if (darkOverlay) {
+                        darkOverlay.classList.remove('hidden-overlay');
+                        darkOverlay.classList.add('active');
+                    }
+                }, 1000);
+            }
+        });
+    }
+
+    if (closeOverlayBtn) {
+        closeOverlayBtn.addEventListener('click', () => {
+            if (darkOverlay) {
+                darkOverlay.classList.remove('active');
+                setTimeout(() => {
+                    darkOverlay.classList.add('hidden-overlay');
+                }, 2000); // Wait for fade out
+            }
+        });
+    }
+
+    // --- Quiz Logic ---
+    const quizData = [
+        {
+            question: "¿Dónde nació Saray?",
+            options: ["Valledupar", "Santa Marta", "El Difícil – Magdalena", "Plato – Magdalena"],
+            correct: 2 // Index of correct answer (C)
+        },
+        {
+            question: "¿Cuántos años tiene Saray?",
+            options: ["18", "21", "23", "20"],
+            correct: 1 // Index of correct answer (B)
+        },
+        {
+            question: "¿Cómo se llama la mamá de Saray?",
+            options: ["Milagro Vergara", "Carmen Ospino", "Ana María Torres", "Silvia Vergara"],
+            correct: 0 // Index of correct answer (A)
+        },
+        {
+            question: "¿Cómo se llama el papá de Saray?",
+            options: ["Manuel José Ospino", "Luis Ospino", "José Manuel Vergara", "Hernando José Ospino"],
+            correct: 0 // Index of correct answer (A)
+        },
+        {
+            question: "¿Cómo se llama el perro que Saray tiene en su pueblo?",
+            options: ["Toby", "Lucas", "Max", "Rocky"],
+            correct: 1 // Index of correct answer (B)
+        },
+        {
+            question: "¿Cuántas hermanas tiene Saray?",
+            options: ["1", "4", "3", "2"],
+            correct: 3 // Index of correct answer (D)
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const quizResult = document.getElementById('quiz-result');
+    const questionBox = document.getElementById('question-box');
+    const scoreText = document.getElementById('score-text');
+    const restartBtn = document.getElementById('restart-quiz');
+    const closeQuizBtn = document.getElementById('close-quiz');
+    const quizSection = document.getElementById('quiz-section');
+
+    function loadQuestion() {
+        const currentQuizData = quizData[currentQuestion];
+        if (!questionText || !optionsContainer) return;
+
+        questionText.innerText = currentQuizData.question;
+        optionsContainer.innerHTML = '';
+
+        currentQuizData.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.addEventListener('click', () => selectAnswer(index));
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function selectAnswer(selectedIndex) {
+        const currentQuizData = quizData[currentQuestion];
+        const buttons = optionsContainer.querySelectorAll('.option-btn');
+
+        // Disable all buttons
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === currentQuizData.correct) {
+            score++;
+            buttons[selectedIndex].classList.add('correct');
+        } else {
+            buttons[selectedIndex].classList.add('incorrect');
+            buttons[currentQuizData.correct].classList.add('correct'); // Show correct answer
+        }
+
+        setTimeout(() => {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }, 1500);
+    }
+
+    function showResults() {
+        questionBox.style.display = 'none';
+        quizResult.classList.remove('hidden');
+        quizResult.style.display = 'block';
+        scoreText.innerText = `Acertaste ${score} de ${quizData.length} preguntas.`;
+    }
+
+    if (restartBtn) {
+        restartBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            score = 0;
+            quizResult.classList.add('hidden');
+            quizResult.style.display = 'none';
+            questionBox.style.display = 'block';
+            loadQuestion();
+        });
+    }
+
+    if (closeQuizBtn) {
+        closeQuizBtn.addEventListener('click', () => {
+            quizSection.style.display = 'none';
+        });
+    }
+
+    // Initialize Quiz
+    loadQuestion();
 
 });

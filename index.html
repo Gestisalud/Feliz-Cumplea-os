@@ -180,11 +180,75 @@
             </div>
         </section>
 
+        <!-- Make a Wish Section -->
+        <section id="wish-section" class="wish-section fade-in">
+            <h2 class="section-title">Pide un Deseo</h2>
+            <p class="section-subtitle">Cierra los ojos, piensa en tu deseo y sopla las velas (haz click 4 veces).</p>
+
+            <div class="cake-container" id="cake-container">
+                <div class="cake">
+                    <div class="plate"></div>
+                    <div class="layer layer-bottom"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-top"></div>
+                    <div class="icing"></div>
+                    <div class="drip drip1"></div>
+                    <div class="drip drip2"></div>
+                    <div class="drip drip3"></div>
+
+                    <!-- Candles -->
+                    <div class="candle" style="--i:0;">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle" style="--i:1;">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle" style="--i:2;">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle" style="--i:3;">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle" style="--i:4;">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="quiz-section fade-in">
+            <h2 class="section-title">¿Qué tanto conoces a Saray?</h2>
+            <p class="section-subtitle">Demuestra cuánto sabes sobre la cumpleañera.</p>
+
+            <div class="quiz-container" id="quiz-container">
+                <div id="question-box">
+                    <h3 id="question-text">Pregunta 1</h3>
+                    <div class="options" id="options-container">
+                        <!-- Options -->
+                    </div>
+                </div>
+                <div id="quiz-result" class="hidden">
+                    <h3>Resultados</h3>
+                    <p id="score-text"></p>
+                    <button id="restart-quiz" class="btn-primary">Intentar de nuevo</button>
+                    <button id="close-quiz" class="btn-secondary">Cerrar</button>
+                </div>
+            </div>
+        </section>
+
         <footer>
             <p>Hecho con todo mi amor para ti. ❤️</p>
         </footer>
 
     </main>
+
+    <!-- Dark Overlay & Light Ray -->
+    <div id="dark-overlay" class="dark-overlay hidden-overlay">
+        <button id="close-overlay" class="close-btn">✕</button>
+        <div id="light-ray" class="light-ray"></div>
+        <p class="wish-message">Tu deseo ha sido enviado al universo... ✨</p>
+    </div>
 
     <script src="script.js"></script>
 </body>
