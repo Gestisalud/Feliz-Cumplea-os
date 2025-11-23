@@ -1,0 +1,525 @@
+:root {
+    --primary-color: #ff8fa3;
+    /* Stronger Pink */
+    --secondary-color: #a64d79;
+    /* Deep Rose/Purple for text contrast */
+    --accent-color: #ff4d6d;
+    /* Bright Red/Pink for accents */
+    --text-color: #4a2c38;
+    /* Dark brownish-purple for readability */
+    --bg-color: #ffc2d1;
+    /* Main Pink Background */
+    --white: #ffffff;
+    --gold: #d4af37;
+    --font-main: 'Lato', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+    --font-script: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    /* SVG Heart Pattern */
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+    color: var(--text-color);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal-content {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    max-width: 90%;
+    width: 400px;
+    animation: zoomIn 0.8s ease-out;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.modal-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #888;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-family: var(--font-main);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(235, 177, 177, 0.4);
+}
+
+/* Main Content */
+main.hidden {
+    display: none;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    margin: 2rem;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hero-title {
+    font-family: var(--font-script);
+    font-size: 4rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    animation: fadeInDown 1.5s ease-out;
+}
+
+.hero-text {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-bottom: 3rem;
+    animation: fadeInUp 1.5s ease-out 0.5s backwards;
+}
+
+.scroll-indicator {
+    font-size: 2rem;
+    color: var(--primary-color);
+    animation: bounce 2s infinite;
+    position: absolute;
+    bottom: 2rem;
+}
+
+/* Timeline Section */
+.timeline {
+    padding: 4rem 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.photo-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.photo-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+}
+
+.img-container {
+    width: 100%;
+    height: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.placeholder-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-text h3 {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+}
+
+.card-text p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.romantic-message {
+    text-align: center;
+    margin: 4rem 0;
+    padding: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    transform: scale(0.9);
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+}
+
+.romantic-message.visible {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.romantic-message p {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+/* Age Surprise Section */
+.age-section {
+    padding: 4rem 1rem;
+    text-align: center;
+    background: white;
+    border-radius: 30px 30px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.03);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.age-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    margin-bottom: 2rem;
+    color: #888;
+}
+
+/* Tic Tac Toe */
+#game-container {
+    max-width: 300px;
+    margin: 0 auto 3rem;
+}
+
+.game-status {
+    margin-bottom: 1rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.tic-tac-toe {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.cell {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #f8f8f8;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-family: var(--font-script);
+    cursor: pointer;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background 0.3s;
+    color: var(--primary-color);
+}
+
+.cell:hover {
+    background: #f0f0f0;
+}
+
+.cell.taken {
+    cursor: default;
+}
+
+/* Age Display */
+.hidden-age {
+    display: none;
+    animation: fadeIn 1s ease;
+}
+
+.time-counters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.counter-box {
+    background: linear-gradient(135deg, #fff0f5, #fff);
+    padding: 1.5rem;
+    border-radius: 15px;
+    min-width: 100px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.counter-box span:first-child {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    font-family: var(--font-heading);
+}
+
+.counter-box .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-top: 0.5rem;
+}
+
+.final-message {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    color: var(--accent-color);
+    margin-top: 2rem;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Balloon Animation */
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    width: 40px;
+    height: 50px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    z-index: 2000;
+    /* Above everything */
+    animation: riseUp ease-in forwards;
+    opacity: 0.9;
+    box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 10px;
+    background: var(--text-color);
+}
+
+@keyframes riseUp {
+    0% {
+        bottom: -100px;
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(20px);
+    }
+
+    100% {
+        bottom: 120vh;
+        transform: translateX(-20px);
+    }
+}
+
+/* Floating Text Animation */
+.floating-text {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Text Exit Animation */
+.text-exit {
+    animation: zoomOutUp 0.8s forwards ease-in;
+}
+
+@keyframes zoomOutUp {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.5) translateY(-500px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .modal-title {
+        font-size: 2rem;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .time-counters {
+        gap: 0.5rem;
+    }
+
+    .counter-box {
+        min-width: 80px;
+        padding: 1rem;
+    }
+
+    .counter-box span:first-child {
+        font-size: 1.5rem;
+    }
+}

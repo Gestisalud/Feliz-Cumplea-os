@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Saray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Initial Modal -->
+    <div id="intro-modal" class="modal">
+        <div class="modal-content">
+            <h1 class="modal-title">Feliz cumpleaños Saray Ospino</h1>
+            <p class="modal-subtitle">Un pequeño detalle para alguien muy especial.</p>
+            <button id="enter-btn" class="btn-primary">Gracias ❤️</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="hidden" id="main-content">
+
+        <header class="hero">
+            <h2 class="hero-title">Celebrando tu Vida</h2>
+            <p class="hero-text">Cada momento contigo es un regalo.</p>
+            <div class="scroll-indicator">↓</div>
+        </header>
+
+        <section class="timeline">
+            <!-- Photo 1 -->
+            <div class="photo-card fade-in">
+                <div class="img-container">
+                    <img src="images/1.JPEG" alt="El Comienzo">
+                </div>
+                <div class="card-text">
+                    <h3>Hbd mi reina</h3>
+                    <p>Que sea un dia maravilloso para ti.</p>
+                </div>
+            </div>
+
+            <div class="romantic-message fade-in">
+                <p>"Eres mi casualidad favorita."</p>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="photo-card fade-in">
+                <div class="img-container">
+                    <img src="images/2.JPEG" alt="Sonrisas">
+                </div>
+                <div class="card-text">
+                    <h3>Pide un deseo</h3>
+                    <p>Se que lograras cumplir todos tus sueños.</p>
+                </div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="photo-card fade-in">
+                <div class="img-container">
+                    <img src="images/3.JPEG" alt="Aventuras">
+                </div>
+                <div class="card-text">
+                    <h3>Todos te amamos</h3>
+                    <p>eres alguien muy especial para nosotros.</p>
+                </div>
+            </div>
+
+            <div class="romantic-message fade-in">
+                <p>"No te quiero para mí, te quiero conmigo."</p>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="photo-card fade-in">
+                <div class="img-container">
+                    <img src="images/4.JPEG" alt="Complicidad">
+                </div>
+                <div class="card-text">
+                    <h3>Complicidad</h3>
+                    <p>Entendernos sin decir una palabra.</p>
+                </div>
+            </div>
+
+            <!-- Photo 5 -->
+            <div class="photo-card fade-in">
+                <div class="img-container">
+                    <img src="images/5.JPEG" alt="Dulzura">
+                </div>
+                <div class="card-text">
+                    <h3>Dulzura</h3>
+                    <p>Tu ternura ilumina mis días.</p>
+                </div>
+            </div>
+
+            <div class="romantic-message fade-in">
+                <p>"Te volvería a elegir mil veces más."</p>
+            </div>
+
+            <!-- Photo 6 -->
+            <div class="photo-card fade-in">
+                <div class="img-container">
+                    <img src="images/6.JPEG" alt="Apoyo">
+                </div>
+                <div class="card-text">
+                    <h3>Apoyo</h3>
+                    <p>Gracias por estar siempre ahí.</p>
+                </div>
+            </div>
+
+            <!-- Photo 7 -->
+            <div class="photo-card fade-in">
+                <div class="img-container">
+                    <img src="images/7.JPEG" alt="Sueños">
+                </div>
+                <div class="card-text">
+                    <h3>Sueños</h3>
+                    <p>Construyendo un futuro juntos.</p>
+                </div>
+            </div>
+
+            <!-- Photo 8 -->
+            <div class="photo-card fade-in">
+                <div class="img-container">
+                    <img src="images/8.JPEG" alt="Hoy">
+                </div>
+                <div class="card-text">
+                    <h3>Recuerdos</h3>
+                    <p>Todas las experiencias que hemos compartido.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real Age Section -->
+        <section id="age-surprise" class="age-section fade-in">
+            <h2 class="section-title">Descubre tu Edad Real</h2>
+            <p class="section-subtitle">Gana para desbloquear el secreto...</p>
+
+            <div id="game-container">
+                <div class="game-status" id="game-status">Tu turno (X)</div>
+                <div class="tic-tac-toe" id="tic-tac-toe">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+            </div>
+
+            <div id="age-display" class="hidden-age">
+                <h3>¡Felicidades! 🎉</h3>
+                <p>Tu tiempo en este mundo ha sido maravilloso:</p>
+                <div class="time-counters">
+                    <div class="counter-box">
+                        <span id="years">0</span>
+                        <span class="label">Años</span>
+                    </div>
+                    <div class="counter-box">
+                        <span id="months">0</span>
+                        <span class="label">Meses</span>
+                    </div>
+                    <div class="counter-box">
+                        <span id="weeks">0</span>
+                        <span class="label">Semanas</span>
+                    </div>
+                    <div class="counter-box">
+                        <span id="days">0</span>
+                        <span class="label">Días</span>
+                    </div>
+                </div>
+                <p class="final-message">Y cada segundo ha valido la pena.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Hecho con todo mi amor para ti. ❤️</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
